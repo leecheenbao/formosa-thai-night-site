@@ -76,7 +76,16 @@
   .btn-ghost:hover{border-color:var(--gold)}
   .btn-line{background:#06c755;color:#fff}
   .btn-sm{min-height:42px;padding:9px 18px;font-size:14.5px}
-  @media(min-width:861px){
+  @media(max-width:860px){.nav > .btn-line{display:none}}
+  .nav > .btn-line,.brand-text span{white-space:nowrap}
+  @media(max-width:1199px){
+    .nav{gap:10px 12px;padding:10px 16px}
+    .nav-links{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 12px;width:calc(100% + 32px)}
+    .nav-links::-webkit-scrollbar{display:none}
+    .nav .lang-switch button{padding:6px 8px;font-size:12.5px;min-height:36px}
+    .brand-text span{letter-spacing:.12em}
+  }
+  @media(min-width:1200px){
     .nav{flex-wrap:nowrap}
     .nav-links{order:0;width:auto}
   }
@@ -92,8 +101,8 @@
   }
   .hero-inner{position:relative;padding-top:64px;padding-bottom:56px}
   .pill{
-    display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;
-    border:1px solid var(--line);border-radius:999px;padding:6px 14px;
+    display:inline-flex;align-items:center;gap:8px;
+    border:1px solid var(--line);border-radius:18px;padding:6px 14px;
     font-size:13px;color:var(--gold-2);background:rgba(10,14,13,.55);letter-spacing:.06em;
   }
   .pill .dot{width:7px;height:7px;border-radius:50%;background:var(--teal);flex:none}
@@ -326,7 +335,8 @@
     padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
     background:rgba(10,14,13,.92);backdrop-filter:blur(14px);border-top:1px solid var(--line-soft);
   }
-  .sticky-cta .btn{min-height:52px;padding:12px 10px;font-size:15px}
+  .sticky-cta .btn{min-height:52px;padding:12px 10px;font-size:15px;white-space:nowrap}
+  html[lang="th"] .sticky-cta .btn{font-size:13.5px;padding:12px 8px}
   @media(min-width:861px){.sticky-cta{display:none}}
 
   .toast{
@@ -346,7 +356,7 @@
   .lang-switch button[aria-pressed="true"]:hover{color:#241a05}
   html[lang="th"] body{font-family:"Noto Sans Thai","Noto Sans TC",system-ui,sans-serif;line-height:1.85}
   html[lang="th"] h1,html[lang="th"] h2,html[lang="th"] .serif,html[lang="th"] .plan .price{font-family:"Noto Sans Thai",sans-serif;font-weight:800;letter-spacing:0}
-  html[lang="th"] h1{line-height:1.42}
+  html[lang="th"] h1{line-height:1.42;font-size:clamp(32px,7.6vw,60px)}
   html[lang="th"] h2{line-height:1.5}
   html[lang="th"] .sec-tag,html[lang="th"] .hero-en,html[lang="th"] .mode-tag,html[lang="th"] .step-no,html[lang="th"] .brand-text b{letter-spacing:.03em}
   html[lang="en"] h1,html[lang="en"] h2{letter-spacing:0}

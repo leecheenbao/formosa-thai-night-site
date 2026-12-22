@@ -559,7 +559,7 @@
         <div class="dir-tabs" role="tablist" aria-label="店家分類">
           <button type="button" role="tab" aria-selected="true" data-panel="ktv">基隆 KTV <span>20</span></button>
           <button type="button" role="tab" aria-selected="false" data-panel="bars">基隆酒吧 <span>24</span></button>
-          <button type="button" role="tab" aria-selected="false" data-panel="karaoke">基隆 Karaoke <span>16</span></button>
+          <button type="button" role="tab" aria-selected="false" data-panel="karaoke">基隆 Karaoke <span>14</span></button>
         </div>
         <label class="dir-search"><span class="sr-only">搜尋店名或地區</span>
           <input type="search" id="store-search" placeholder="搜尋店名、地區或路名…" autocomplete="off" />
@@ -617,9 +617,7 @@
           <article class="store" data-name="眉飛色舞小吃店 仁愛區 基隆市仁愛區忠二路59號7樓"><div class="store-top"><h3>眉飛色舞小吃店</h3><span class="district">仁愛區</span></div><p class="store-addr">基隆市仁愛區忠二路59號7樓</p><a class="store-cta" href="#booking">在此店安排派對 →</a></article>
           <article class="store" data-name="最佳拍檔酒坊 仁愛區 基隆市仁愛區忠二路59號8樓"><div class="store-top"><h3>最佳拍檔酒坊</h3><span class="district">仁愛區</span></div><p class="store-addr">基隆市仁愛區忠二路59號8樓</p><a class="store-cta" href="#booking">在此店安排派對 →</a></article>
           <article class="store" data-name="來企舞樓小吃店 仁愛區 基隆市仁愛區忠二路59號5樓"><div class="store-top"><h3>來企舞樓小吃店</h3><span class="district">仁愛區</span></div><p class="store-addr">基隆市仁愛區忠二路59號5樓</p><a class="store-cta" href="#booking">在此店安排派對 →</a></article>
-          <article class="store" data-name="美加麗小吃店 仁愛區 基隆市仁愛區忠二路57號6樓"><div class="store-top"><h3>美加麗小吃店</h3><span class="district">仁愛區</span></div><p class="store-addr">基隆市仁愛區忠二路57號6樓</p><span class="store-note">公開資料顯示結束營業</span><a class="store-cta" href="#booking">在此店安排派對 →</a></article>
           <article class="store" data-name="麗綺小吃店 仁愛區 基隆市仁愛區愛一路42號7樓"><div class="store-top"><h3>麗綺小吃店</h3><span class="district">仁愛區</span></div><p class="store-addr">基隆市仁愛區愛一路42號7樓</p><a class="store-cta" href="#booking">在此店安排派對 →</a></article>
-          <article class="store" data-name="花樣年華小吃店 仁愛區 基隆市仁愛區仁三路24號4樓之1"><div class="store-top"><h3>花樣年華小吃店</h3><span class="district">仁愛區</span></div><p class="store-addr">基隆市仁愛區仁三路24號4樓之1</p><span class="store-note">公開資料顯示結束營業</span><a class="store-cta" href="#booking">在此店安排派對 →</a></article>
           <article class="store" data-name="愛琴海小吃店 仁愛區 基隆市仁愛區愛一路43號5樓"><div class="store-top"><h3>愛琴海小吃店</h3><span class="district">仁愛區</span></div><p class="store-addr">基隆市仁愛區愛一路43號5樓</p><a class="store-cta" href="#booking">在此店安排派對 →</a></article>
           <article class="store" data-name="港都之星小吃店 仁愛區 基隆市仁愛區愛四路48號7樓"><div class="store-top"><h3>港都之星小吃店</h3><span class="district">仁愛區</span></div><p class="store-addr">基隆市仁愛區愛四路48號7樓</p><a class="store-cta" href="#booking">在此店安排派對 →</a></article>
           <article class="store" data-name="巨星酒坊 仁愛區 基隆市仁愛區仁三路24號3樓之4"><div class="store-top"><h3>巨星酒坊</h3><span class="district">仁愛區</span></div><p class="store-addr">基隆市仁愛區仁三路24號3樓之4</p><a class="store-cta" href="#booking">在此店安排派對 →</a></article>
@@ -872,6 +870,19 @@
   if (bookingBtn) bookingBtn.addEventListener('click', function(){
     copyText(document.getElementById('booking-template').textContent.trim(), '預約範本已複製，貼到 LINE 補上資訊即可');
   });
+  var bookingTpl = document.getElementById('booking-template');
+  var bookingTplOrig = bookingTpl ? bookingTpl.textContent : '';
+  document.querySelectorAll('.store-cta').forEach(function(link){
+    link.addEventListener('click', function(){
+      var card = link.closest('.store');
+      var name = card.querySelector('h3').textContent.trim();
+      var district = card.querySelector('.district').textContent.trim();
+      var addr = card.querySelector('.store-addr').textContent.trim();
+      bookingTpl.textContent = bookingTplOrig.replace(/^(地點[^：\n]*：).*$/m, '$1' + name + '（' + district + '）' + addr);
+      showToast('已帶入「' + name + '」到預約範本');
+    });
+  });
+
   var partnerBtn = document.getElementById('copy-partner');
   if (partnerBtn) partnerBtn.addEventListener('click', function(){
     copyText(document.getElementById('partner-template').textContent.trim(), '合作洽詢範本已複製，貼到 LINE 補上資訊即可');

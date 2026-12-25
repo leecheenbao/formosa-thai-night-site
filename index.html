@@ -939,21 +939,23 @@
     toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2600);
   }
 
+  // 先在點擊當下同步複製（iPhone、LINE 內建瀏覽器只允許這種），失敗才改用 Clipboard API
   function copyText(text, okMsg){
-    function fallback(){
-      var ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); showToast(okMsg); }
-      catch(e){ showToast(t('toastCopyFail')); }
-      document.body.removeChild(ta);
-    }
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch(e){}
+    document.body.removeChild(ta);
+    if (ok) { showToast(okMsg); return; }
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function(){ showToast(okMsg); }, fallback);
-    } else { fallback(); }
+      navigator.clipboard.writeText(text).then(function(){ showToast(okMsg); },
+        function(){ showToast(t('toastCopyFail')); });
+    } else { showToast(t('toastCopyFail')); }
   }
 
   var bookingBtn = document.getElementById('copy-booking');
